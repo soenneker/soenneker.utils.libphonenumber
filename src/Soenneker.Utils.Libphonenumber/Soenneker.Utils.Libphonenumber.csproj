@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <PackageReference Include="libphonenumber-csharp" Version="9.0.44" />
-        <PackageReference Include="Soenneker.Utils.AsyncSingleton" Version="11.0.905" />
+        <PackageReference Include="Soenneker.Utils.AsyncSingleton" Version="11.0.906" />
     </ItemGroup>
 </Project>
