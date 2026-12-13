@@ -11,19 +11,14 @@ namespace Soenneker.Utils.Libphonenumber;
 public sealed class LibphonenumberUtil : ILibphonenumberUtil
 {
     private readonly AsyncSingleton<PhoneNumberUtil> _client;
-    private readonly ILogger<LibphonenumberUtil> _logger;
 
     public LibphonenumberUtil(ILogger<LibphonenumberUtil> logger)
     {
-        _logger = logger;
-        _client = new AsyncSingleton<PhoneNumberUtil>(CreateUtil);
-    }
-
-    private PhoneNumberUtil CreateUtil()
-    {
-        _logger.LogDebug("Instantiating libphonenumber (PhoneNumberUtil)...");
-
-        return PhoneNumberUtil.GetInstance();
+        _client = new AsyncSingleton<PhoneNumberUtil>(logger, static (state, _) =>
+        {
+            ((ILogger<LibphonenumberUtil>)state).LogDebug("Instantiating libphonenumber (PhoneNumberUtil)...");
+            return ValueTask.FromResult(PhoneNumberUtil.GetInstance());
+        });
     }
 
     public ValueTask<PhoneNumberUtil> Get(CancellationToken cancellationToken = default)
